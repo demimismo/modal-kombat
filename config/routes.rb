@@ -1,12 +1,10 @@
-ActionController::Routing::Routes.draw do |map|
+Rails.application.routes.draw do
+  get "up" => "rails/health#show", as: :rails_health_check
 
-  map.root :controller => 'site', :action => 'index'
-  map.about '/about', :controller => 'site', :action => 'about'
+  root "site#index"
+  get "/about", to: "site#about"
 
-  map.resources :cities, :as => 'ciudades'
+  resources :cities, path: "ciudades", only: [ :index, :show ]
 
-  map.connect ':id', :controller => 'cities', :action => 'versus'
-
-  map.connect ':controller/:action/:id'
-  map.connect ':controller/:action/:id.:format'
+  get "/:id", to: "cities#versus", as: :versus, constraints: { id: /[^\/]+-versus-[^\/]+/ }
 end

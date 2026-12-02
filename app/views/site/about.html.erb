@@ -1,0 +1,19 @@
+<% content_for :title, "Acerca de | Modal Kombat" %>
+
+<article class="prose-card">
+  <h1>Sobre Modal Kombat</h1>
+  <p>
+    <strong>Modal Kombat</strong> nació originalmente en 2010 como una pequeña aplicación Rails para comparar de un vistazo el reparto modal (<em>modal split</em>) de distintas ciudades europeas mediante dos gráficas de tarta lado a lado.
+  </p>
+  <p>
+    En esta versión modernizada hemos sustituido los datos históricos de Eurostat Urban Audit (que dejaron de actualizarse de forma homogénea en la mayoría de países europeos entre 2011 y 2020) por un conjunto curado de <strong>encuestas oficiales recientes (2023–2024)</strong> de cada ciudad o instituto estadístico nacional.
+  </p>
+
+  <h2>Notas metodológicas</h2>
+  <ul>
+    <li><strong>Ámbito de viajes:</strong> todas las ciudades del conjunto inicial miden <em>todos los desplazamientos diarios</em> (<code>all_trips</code>), no solo los viajes al trabajo.</li>
+    <li><strong>Delimitación geográfica:</strong> algunas encuestas cubren el municipio estricto (p. ej. Viena, Berlín o Ámsterdam) y otras el área urbana o metropolitana (p. ej. Copenhague o Estocolmo). Cada tarjeta indica exactamente su ámbito, año y fuente oficial.</li>
+  </ul>
+
+  <p><%= link_to "← Volver al comparador", root_path %></p>
+</article>

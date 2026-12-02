@@ -1,31 +1,25 @@
-class Dataset < ActiveRecord::Base
+class Dataset < ApplicationRecord
   belongs_to :city
 
-  # calculo el parámetro que falta en caso de que falte sólo uno, hay varios así
-  def before_save
-    modes = ['pedestrian_share', 'motorized_share', 'public_transport_share', 'bike_share']
+  validates :year, :scope, :pedestrian_share, :bike_share, :public_transport_share, :motorized_share, presence: true
 
-    modes.each do |mode|
-      modes2 = modes - [mode]
-      # si el valor actual es nil y el resto de valores no lo son...
-      if eval("self.#{mode}").nil? and modes2.delete_if { |met| eval("self.#{met}.nil?") }.size == 3
-        sum = 0
-        modes2.each { |meth| sum += eval("self.#{meth}") }
-        eval("self.#{mode} = 100.0 - sum")
-      end
-    end
+  scope :latest_per_city, -> {
+    where(id: select("MAX(id)").group(:city_id))
+  }
+
+  def self.top_by(column, limit = 10)
+    allowed = %w[pedestrian_share bike_share public_transport_share motorized_share]
+    raise ArgumentError, "Invalid ranking column: #{column}" unless allowed.include?(column.to_s)
+
+    latest_per_city.includes(:city).order(column => :desc).limit(limit)
   end
 
-  def bike_rank
-    Dataset.count :conditions => ['city_id != ? and bike_share >= ?', self.id, self.bike_share], :order => 'bike_share desc'
+  def other_share
+    rest = (100.0 - (pedestrian_share + bike_share + public_transport_share + motorized_share)).round(1)
+    rest > 0.2 ? rest : 0.0
   end
-  def pedestrian_rank
-    Dataset.count :conditions => ['city_id != ? and pedestrian_share >= ? and year = ?', self.id, self.pedestrian_share, self.year], :order => 'pedestrian_share desc'
-  end
-  def motorized_rank
-    Dataset.count :conditions => ['city_id != ? and motorized_share >= ? and year = ?', self.id, self.motorized_share, self.year], :order => 'motorized_share desc'
-  end
-  def public_transport_rank
-    Dataset.count :conditions => ['city_id != ? and public_transport_share >= ? and year = ?', self.id, self.public_transport_share, self.year], :order => 'public_transport_share desc'
+
+  def sustainable_share
+    (pedestrian_share + bike_share + public_transport_share).round(1)
   end
 end

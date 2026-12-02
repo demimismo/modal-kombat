@@ -1,24 +1,32 @@
-<div id="versus" class="estirar">
+<% content_for :title, "#{@city1.name} vs. #{@city2.name} | Modal Kombat" %>
 
-  <h2><%= link_to @city1.name, city_path(@city1) %> vs. <%= link_to @city2.name, city_path(@city2) %></h2>
-
-  <div id="c1">
-    <div id="container"></div>
-    <%= render :partial => 'datatable', :locals => { :table_id => 'datatable', :city => @city1 } %>
+<section class="versus-header">
+  <div class="versus-title-row">
+    <h1>
+      <%= link_to @city1.name, city_path(@city1) %>
+      <span class="vs-inline">vs.</span>
+      <%= link_to @city2.name, city_path(@city2) %>
+    </h1>
+    <%= link_to "Intercambiar", versus_path(id: "#{@city2.permalink}-versus-#{@city1.permalink}"), class: "btn-secondary" %>
   </div>
 
-  <div id="c2">
-      <div id="container2"></div>
-      <%= render :partial => 'datatable', :locals => { :table_id => 'datatable2', :city => @city2 } %>
-  </div>
+  <form class="quick-switch" action="<%= root_path %>" method="get">
+    <select name="city1" aria-label="Primera ciudad">
+      <% @cities.each do |c| %>
+        <option value="<%= c.permalink %>" <%= "selected" if c == @city1 %>><%= c.name %></option>
+      <% end %>
+    </select>
+    <span>vs.</span>
+    <select name="city2" aria-label="Segunda ciudad">
+      <% @cities.each do |c| %>
+        <option value="<%= c.permalink %>" <%= "selected" if c == @city2 %>><%= c.name %></option>
+      <% end %>
+    </select>
+    <button type="submit" class="btn-secondary">Comparar</button>
+  </form>
+</section>
 
-  
-
-  <script type="text/javascript">
-  <%= render :partial => 'pie_chart.js.erb', :locals => { :table_id => 'datatable', :render_to => 'container' } %>
-  </script>
-  <script type="text/javascript">
-  <%= render :partial => 'pie_chart.js.erb', :locals => { :table_id => 'datatable2', :render_to => 'container2' } %>
-  </script>
-
-</div>
+<section class="versus-grid">
+  <%= render "city_card", city: @city1, dataset: @dataset1 %>
+  <%= render "city_card", city: @city2, dataset: @dataset2 %>
+</section>

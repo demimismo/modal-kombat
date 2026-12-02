@@ -1,29 +1,56 @@
-<div class="rankings">
-  <h2>Los que más se mueven a pie</h2>
-  <ol>
-  <% @pedestrian_rank.each do |dataset|  %>
-    <li><%= link_to dataset.city.name, city_path(dataset.city) %> <span><%= dataset.pedestrian_share %></span></li>
-  <% end %>
-  </ol>
+<% content_for :title, "Rankings europeos | Modal Kombat" %>
 
-  <h2>Los que más se mueven en coche</h2>
-  <ol>
-  <% @car_rank.each do |dataset|  %>
-    <li><%= link_to dataset.city.name, city_path(dataset.city) %> <span><%= dataset.motorized_share %></span></li>
-  <% end %>
-  </ol>
+<section class="page-intro">
+  <h1>Rankings europeos de reparto modal</h1>
+  <p>Clasificación según el último dato disponible de cada ciudad (encuestas 2023–2024).</p>
+</section>
 
-  <h2>Los que más se mueven en bici</h2>
-  <ol>
-  <% @bike_rank.each do |dataset|  %>
-    <li><%= link_to dataset.city.name, city_path(dataset.city) %> <span><%= dataset.bike_share %></span></li>
-  <% end %>
-  </ol>
+<section class="rankings-grid">
+  <div class="ranking-card">
+    <h2>A pie</h2>
+    <ol>
+      <% @pedestrian_rank.each do |dataset| %>
+        <li>
+          <%= link_to dataset.city.name, city_path(dataset.city) %>
+          <span class="badge"><%= dataset.pedestrian_share %>%</span>
+        </li>
+      <% end %>
+    </ol>
+  </div>
 
-  <h2>Los que más se mueven en transporte público</h2>
-  <ol>
-  <% @bus_rank.each do |dataset|  %>
-    <li><%= link_to dataset.city.name, city_path(dataset.city) %> <span><%= dataset.public_transport_share %></span></li>
-  <% end %>
-  </ol>
-</div>
+  <div class="ranking-card">
+    <h2>En bicicleta</h2>
+    <ol>
+      <% @bike_rank.each do |dataset| %>
+        <li>
+          <%= link_to dataset.city.name, city_path(dataset.city) %>
+          <span class="badge"><%= dataset.bike_share %>%</span>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+
+  <div class="ranking-card">
+    <h2>Transporte público</h2>
+    <ol>
+      <% @pt_rank.each do |dataset| %>
+        <li>
+          <%= link_to dataset.city.name, city_path(dataset.city) %>
+          <span class="badge"><%= dataset.public_transport_share %>%</span>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+
+  <div class="ranking-card">
+    <h2>Coche / Moto</h2>
+    <ol>
+      <% @car_rank.each do |dataset| %>
+        <li>
+          <%= link_to dataset.city.name, city_path(dataset.city) %>
+          <span class="badge"><%= dataset.motorized_share %>%</span>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+</section>
