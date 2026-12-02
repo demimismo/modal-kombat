@@ -1,41 +1,31 @@
 class SiteController < ApplicationController
   def index
-    if !params[:city1].blank? and !params[:city2].blank?
-      redirect_to "/#{sluggify(params[:city1])}-versus-#{sluggify(params[:city2])}"
-      return
+    if params[:city1].present? && params[:city2].present?
+      slug1 = resolve_city_slug(params[:city1])
+      slug2 = resolve_city_slug(params[:city2])
+      if slug1 && slug2
+        redirect_to versus_path(id: "#{slug1}-versus-#{slug2}")
+        return
+      end
+      flash.now[:alert] = "No se encontró una de las ciudades seleccionadas."
     end
 
-    @pedestrian_rank = Dataset.find :all, :order => 'pedestrian_share desc', :conditions => 'year = 2006'
-    @pedestrian_rank = @pedestrian_rank.select { |v| v.city.country == 'España' }[0..2]
-
-    @car_rank = Dataset.find :all, :order => 'motorized_share desc', :conditions => 'year = 2006'
-    @car_rank = @car_rank.select { |v| v.city.country == 'España' }[0..2]
-
-    @bike_rank = Dataset.find :all, :order => 'bike_share desc', :conditions => 'year = 2006'
-    @bike_rank = @bike_rank.select { |v| v.city.country == 'España' }[0..2]
-
-    @bus_rank = Dataset.find :all, :order => 'public_transport_share desc', :conditions => 'year = 2006'
-    @bus_rank = @bus_rank.select { |v| v.city.country == 'España' }[0..2]
+    @cities = City.ordered
+    @pedestrian_rank = Dataset.top_by(:pedestrian_share, 5)
+    @bike_rank = Dataset.top_by(:bike_share, 5)
+    @pt_rank = Dataset.top_by(:public_transport_share, 5)
+    @car_rank = Dataset.top_by(:motorized_share, 5)
   end
 
   def about
-    
   end
 
+  private
 
-        def sluggify(text)
-          return nil if text.blank?
-          if defined?(Unicode)
-            str = Unicode.normalize_KD(text).gsub(/[^\x00-\x7F]/n,'')
-            str = str.gsub(/\W+/, '-').gsub(/^-+/,'').gsub(/-+$/,'').downcase
-            return str
-          else
-            str = Iconv.iconv('ascii//translit', 'utf-8', text).to_s
-            str.gsub!(/\W+/, ' ')
-            str.strip!
-            str.downcase!
-            str.gsub!(/\ +/, '-')
-            return str
-          end
-        end
+  def resolve_city_slug(input)
+    normalized = input.to_s.strip.parameterize
+    city = City.find_by(permalink: normalized) ||
+           City.where("LOWER(name) = ?", input.to_s.strip.downcase).first
+    city&.permalink
+  end
 end

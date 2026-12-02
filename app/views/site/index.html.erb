@@ -1,0 +1,96 @@
+<section class="hero">
+  <p class="claim">
+    Compara el reparto modal entre dos ciudades europeas: a pie, en bici, en transporte público o en vehículo privado.
+    <%= link_to "Más información", about_path %>
+  </p>
+
+  <form class="combat-form" action="<%= root_path %>" method="get">
+    <div class="combat-inputs">
+      <div class="field">
+        <label for="city1">Elige una ciudad</label>
+        <select id="city1" name="city1" required>
+          <option value="">Selecciona ciudad…</option>
+          <% @cities.each do |city| %>
+            <option value="<%= city.permalink %>"><%= city.name %> (<%= city.country %>)</option>
+          <% end %>
+        </select>
+      </div>
+
+      <div class="vs-divider" aria-hidden="true">VS</div>
+
+      <div class="field">
+        <label for="city2">Elige otra ciudad</label>
+        <select id="city2" name="city2" required>
+          <option value="">Selecciona ciudad…</option>
+          <% @cities.each do |city| %>
+            <option value="<%= city.permalink %>"><%= city.name %> (<%= city.country %>)</option>
+          <% end %>
+        </select>
+      </div>
+    </div>
+
+    <div class="combat-actions">
+      <button type="submit" class="btn-fight">Fight!</button>
+      <p class="ejemplos">
+        Ejemplos:
+        <%= link_to "Viena vs. Berlín", versus_path(id: "vienna-versus-berlin") %> ·
+        <%= link_to "Ámsterdam vs. Londres", versus_path(id: "amsterdam-versus-london") %> ·
+        <%= link_to "Copenhague vs. París", versus_path(id: "copenhagen-versus-paris") %>
+      </p>
+    </div>
+  </form>
+</section>
+
+<section class="rankings-grid">
+  <div class="ranking-card">
+    <h2>A pie</h2>
+    <ol>
+      <% @pedestrian_rank.each do |dataset| %>
+        <li>
+          <%= link_to dataset.city.name, city_path(dataset.city) %>
+          <span class="badge"><%= dataset.pedestrian_share %>%</span>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+
+  <div class="ranking-card">
+    <h2>En bicicleta</h2>
+    <ol>
+      <% @bike_rank.each do |dataset| %>
+        <li>
+          <%= link_to dataset.city.name, city_path(dataset.city) %>
+          <span class="badge"><%= dataset.bike_share %>%</span>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+
+  <div class="ranking-card">
+    <h2>Transporte público</h2>
+    <ol>
+      <% @pt_rank.each do |dataset| %>
+        <li>
+          <%= link_to dataset.city.name, city_path(dataset.city) %>
+          <span class="badge"><%= dataset.public_transport_share %>%</span>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+
+  <div class="ranking-card">
+    <h2>Coche / Moto</h2>
+    <ol>
+      <% @car_rank.each do |dataset| %>
+        <li>
+          <%= link_to dataset.city.name, city_path(dataset.city) %>
+          <span class="badge"><%= dataset.motorized_share %>%</span>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+</section>
+
+<p class="all-rankings-link">
+  <%= link_to "Ver los rankings completos de todas las ciudades →", cities_path %>
+</p>

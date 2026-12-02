@@ -1,0 +1,74 @@
+<article class="city-card">
+  <header class="city-card-header">
+    <div>
+      <h2><%= link_to city.name, city_path(city) %> <span class="country-code"><%= city.country %></span></h2>
+      <p class="meta">
+        <span><strong><%= dataset.year %></strong></span> ·
+        <span><%= area_label(dataset.area) %></span> ·
+        <span><%= scope_label(dataset.scope) %></span>
+      </p>
+    </div>
+    <div class="sustainable-pill" title="A pie + bicicleta + transporte público">
+      <span>Sostenible</span>
+      <strong><%= dataset.sustainable_share %>%</strong>
+    </div>
+  </header>
+
+  <div class="chart-wrap">
+    <canvas
+      data-controller="pie-chart"
+      data-pie-chart-payload-value="<%= chart_payload(dataset) %>"
+      aria-label="Gráfica de reparto modal de <%= city.name %>"
+      role="img"
+    ></canvas>
+  </div>
+
+  <table class="datatable">
+    <thead>
+      <tr>
+        <th>Modo</th>
+        <th>Cuota</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="dot dot-walk"></span> A pie</td>
+        <td><strong><%= dataset.pedestrian_share %>%</strong></td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-bike"></span> Bicicleta</td>
+        <td><strong><%= dataset.bike_share %>%</strong></td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-pt"></span> Transporte público</td>
+        <td><strong><%= dataset.public_transport_share %>%</strong></td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-car"></span> Coche / Moto</td>
+        <td><strong><%= dataset.motorized_share %>%</strong></td>
+      </tr>
+      <% if dataset.other_share > 0 %>
+        <tr>
+          <td><span class="dot dot-other"></span> Otros</td>
+          <td><strong><%= dataset.other_share %>%</strong></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <footer class="city-card-footer">
+    <% if dataset.source_name.present? %>
+      <p class="source">
+        Fuente:
+        <% if dataset.source_url.present? %>
+          <%= link_to dataset.source_name, dataset.source_url, target: "_blank", rel: "noopener noreferrer" %>
+        <% else %>
+          <%= dataset.source_name %>
+        <% end %>
+      </p>
+    <% end %>
+    <% if dataset.notes.present? %>
+      <p class="notes"><%= dataset.notes %></p>
+    <% end %>
+  </footer>
+</article>

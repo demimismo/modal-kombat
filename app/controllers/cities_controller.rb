@@ -1,31 +1,29 @@
 class CitiesController < ApplicationController
-
   def index
+    @cities = City.ordered.includes(:datasets)
+    @pedestrian_rank = Dataset.top_by(:pedestrian_share, 20)
+    @bike_rank = Dataset.top_by(:bike_share, 20)
+    @pt_rank = Dataset.top_by(:public_transport_share, 20)
+    @car_rank = Dataset.top_by(:motorized_share, 20)
+
     respond_to do |format|
-      format.js { @cities = City.all :select => 'name, id', :order => 'name asc' }
-      format.html {
-        @pedestrian_rank = Dataset.find :all, :order => 'pedestrian_share desc', :conditions => 'year = 2006', :limit => 10
-        @car_rank = Dataset.find :all, :order => 'motorized_share desc', :conditions => 'year = 2006', :limit => 10
-        @bike_rank = Dataset.find :all, :order => 'bike_share desc', :conditions => 'year = 2006', :limit => 10
-        @bus_rank = Dataset.find :all, :order => 'public_transport_share desc', :conditions => 'year = 2006', :limit => 10
-      }
+      format.html
+      format.json { render json: @cities.as_json(only: [ :name, :permalink, :country ]) }
     end
   end
 
   def show
-    @city = City.slugged_find params[:id]
-    last_dataset = @city.datasets.last
-    @related_cities = Dataset.find :all, :conditions => [
-      'city_id != ? and year = ? and population between ? and ?',
-      @city.id,
-      last_dataset.year,
-      last_dataset.population.to_i - 2000,
-      last_dataset.population.to_i + 2000
-    ]
+    @city = City.find_by!(permalink: params[:id])
+    @dataset = @city.latest_dataset
+    @other_cities = City.where.not(id: @city.id).ordered
   end
 
   def versus
-    @city1 = City.slugged_find params[:id].split('-versus-')[0]
-    @city2 = City.slugged_find params[:id].split('-versus-')[1]
+    slug1, slug2 = params[:id].to_s.split("-versus-", 2)
+    @city1 = City.find_by!(permalink: slug1)
+    @city2 = City.find_by!(permalink: slug2)
+    @dataset1 = @city1.latest_dataset
+    @dataset2 = @city2.latest_dataset
+    @cities = City.ordered
   end
 end
