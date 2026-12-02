@@ -1,17 +1,24 @@
-include Geokit::Geocoders
+class City < ApplicationRecord
+  has_many :datasets, dependent: :destroy
 
-class City < ActiveRecord::Base
-  has_slug :source_column => :name, :slug_column => :permalink, :prepend_id => false, :sync_slug => true
-  has_many :datasets, :dependent => :destroy
-  acts_as_mappable
+  before_validation :assign_permalink
 
+  validates :name, :country, :permalink, presence: true
+  validates :permalink, uniqueness: true
 
-  def geocode!
-    geo = Geokit::Geocoders::MultiGeocoder.geocode(self.name)
-    if geo.success
-      self.lat, self.lng = geo.lat, geo.lng
-      self.country = geo.country
-    end
-    self.save
+  scope :ordered, -> { order(:name) }
+
+  def to_param
+    permalink
+  end
+
+  def latest_dataset
+    datasets.order(year: :desc).first
+  end
+
+  private
+
+  def assign_permalink
+    self.permalink = name.to_s.parameterize if permalink.blank? && name.present?
   end
 end

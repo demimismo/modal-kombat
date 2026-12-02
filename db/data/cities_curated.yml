@@ -1,0 +1,181 @@
+# Conjunto inicial curado de reparto modal en grandes ciudades europeas (MVP)
+# Ámbito prioritario: all_trips (todos los desplazamientos diarios)
+# Valores en porcentaje (%). Pueden no sumar exactamente 100% cuando la encuesta
+# incluye una categoría "otros" o por redondeo oficial.
+
+- slug: vienna
+  name: Viena
+  country: AT
+  year: 2024
+  scope: all_trips
+  area: city
+  shares:
+    pedestrian: 30.0
+    bike: 11.0
+    public_transport: 34.0
+    motorized: 25.0
+  source_name: Stadt Wien / Wiener Linien (Modal Split 2024)
+  source_url: https://www.wien.gv.at/
+
+- slug: london
+  name: Londres
+  country: UK
+  year: 2024
+  scope: all_trips
+  area: greater_city
+  notes: Basado en journey stages (provisional 2024).
+  shares:
+    pedestrian: 22.7
+    bike: 4.4
+    public_transport: 39.9
+    motorized: 33.0
+  source_name: Transport for London (Travel in London 2024)
+  source_url: https://tfl.gov.uk/
+
+- slug: copenhagen
+  name: Copenhague
+  country: DK
+  year: 2024
+  scope: all_trips
+  area: metropolitan_area
+  notes: Área urbana de Copenhague (NUTS DK011 + DK012).
+  shares:
+    pedestrian: 24.3
+    bike: 25.2
+    public_transport: 15.0
+    motorized: 35.5
+  source_name: DTU Transportvaneundersøgelsen (TU 2024)
+  source_url: https://www.cta.man.dtu.dk/
+
+- slug: stockholm
+  name: Estocolmo
+  country: SE
+  year: 2024
+  scope: all_trips
+  area: metropolitan_area
+  notes: Región de Estocolmo (otros ~1%). En el centro urbano es 18% pie / 12% bici / 43% TP / 25% coche.
+  shares:
+    pedestrian: 13.0
+    bike: 8.0
+    public_transport: 36.0
+    motorized: 41.0
+  source_name: Region Stockholm (RVU 2024)
+  source_url: https://www.regionstockholm.se/
+
+- slug: helsinki
+  name: Helsinki
+  country: FI
+  year: 2024
+  scope: all_trips
+  area: city
+  notes: Desplazamientos internos de residentes en Helsinki (otros ~2%).
+  shares:
+    pedestrian: 41.0
+    bike: 11.0
+    public_transport: 25.0
+    motorized: 21.0
+  source_name: City of Helsinki (Encuesta de movilidad 2024)
+  source_url: https://www.hel.fi/
+
+- slug: warsaw
+  name: Varsovia
+  country: PL
+  year: 2024
+  scope: all_trips
+  area: inner_city
+  notes: Zona central / Strefa Czystego Transportu (WBR 2024-2025). En barrios exteriores es 37.3% pie / 3.6% bici / 23.6% TP / 35.5% coche.
+  shares:
+    pedestrian: 33.0
+    bike: 2.8
+    public_transport: 40.6
+    motorized: 23.6
+  source_name: Warszawskie Badanie Ruchu (WBR 2024-2025)
+  source_url: https://um.warszawa.pl/
+
+- slug: berlin
+  name: Berlín
+  country: DE
+  year: 2023
+  scope: all_trips
+  area: city
+  shares:
+    pedestrian: 34.0
+    bike: 18.0
+    public_transport: 26.0
+    motorized: 22.0
+  source_name: TU Dresden (Mobilität in Städten – SrV 2023)
+  source_url: https://tu-dresden.de/bu/verkehr/ivs/srv
+
+- slug: munich
+  name: Múnich
+  country: DE
+  year: 2023
+  scope: all_trips
+  area: city
+  shares:
+    pedestrian: 33.0
+    bike: 21.0
+    public_transport: 22.0
+    motorized: 24.0
+  source_name: TU Dresden (Mobilität in Städten – SrV 2023)
+  source_url: https://tu-dresden.de/bu/verkehr/ivs/srv
+
+- slug: amsterdam
+  name: Ámsterdam
+  country: NL
+  year: 2023
+  scope: all_trips
+  area: city
+  notes: Otros modos ~2%.
+  shares:
+    pedestrian: 29.0
+    bike: 35.0
+    public_transport: 12.0
+    motorized: 22.0
+  source_name: O&S Amsterdam / De Staat van de Stad 2023
+  source_url: https://www.amsterdam.nl/
+
+- slug: paris
+  name: París
+  country: FR
+  year: 2023
+  scope: all_trips
+  area: city_flows
+  notes: Flujos totales conectados con París (otros ~3%).
+  shares:
+    pedestrian: 32.0
+    bike: 11.0
+    public_transport: 46.0
+    motorized: 8.0
+  source_name: Institut Paris Région / Ville de Paris (2023)
+  source_url: https://www.paris.fr/
+
+- slug: oslo
+  name: Oslo
+  country: NO
+  year: 2023
+  scope: all_trips
+  area: city
+  notes: Otros modos ~2%.
+  shares:
+    pedestrian: 32.0
+    bike: 6.0
+    public_transport: 31.0
+    motorized: 29.0
+  source_name: Ruter (Mobility and Transport Survey)
+  source_url: https://ruter.no/
+
+- slug: brussels
+  name: Bruselas
+  country: BE
+  year: 2023
+  scope: all_trips
+  area: region
+  notes: Región de Bruselas-Capital (otros ~3%).
+  shares:
+    pedestrian: 31.0
+    bike: 8.0
+    public_transport: 29.0
+    motorized: 29.0
+  source_name: Bruxelles Mobilité
+  source_url: https://mobilite-mobiliteit.brussels/
