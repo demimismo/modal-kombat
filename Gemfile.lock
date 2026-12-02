@@ -139,7 +139,9 @@ GEM
     marcel (1.2.1)
     matrix (0.4.3)
     mini_mime (1.1.5)
-    minitest (5.27.0)
+    minitest (6.1.0)
+      drb (~> 2.0)
+      prism (>= 1.5, < 3)
     msgpack (1.8.7)
     net-imap (0.6.8)
       date
@@ -337,7 +339,7 @@ DEPENDENCIES
   importmap-rails
   jbuilder
   json (< 3.0)
-  minitest (< 6)
+  minitest (< 7)
   propshaft
   puma (>= 5.0)
   rails (~> 7.2.2, >= 7.2.2.2)
